@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
+
+import 'screens/splash.dart';
+import 'services/audio_player_service.dart';
+
+final GetIt getIt = GetIt.instance;
+
+void main() {
+  // Register the service
+  getIt.registerSingleton<AudioPlayerService>(AudioPlayerService());
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Splash(),
+    );
+  }
+}
